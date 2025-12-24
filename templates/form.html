@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>النموذج | مكتبتي الإلكترونية</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+</head>
+<!--000-->
+<body>
+
+<header class="header">
+  <div class="container nav">
+    <a class="brand" href="{{ url_for('index') }}">
+      <img src="{{ url_for('static', filename='assets/icons/logo.svg') }}" alt="شعار المكتبة">
+      <div>
+        <strong>مكتبتي الإلكترونية</strong>
+        <span>بحث • تصفح • طلب كتاب</span>
+      </div>
+    </a>
+
+    <nav class="nav-links">
+      <a href="{{ url_for('index') }}">الرئيسية</a>
+      <a href="{{ url_for('about') }}">من نحن</a>
+      <a href="{{ url_for('services') }}">الخدمات</a>
+      <a href="{{ url_for('contact') }}">التواصل</a>
+      <a href="{{ url_for('form_page') }}" class="active">النموذج</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="section">
+  <div class="container">
+    <div class="section-title">
+      <h2>النموذج التفاعلي</h2>
+      <p>طلب استعارة / حجز / اقتراح كتاب</p>
+    </div>
+
+    <div class="card form">
+      <form id="mainForm" novalidate>
+
+        <div class="form-row">
+          <div class="field">
+            <label>الاسم الكامل</label>
+            <input name="fullName" type="text">
+            <div class="inline-error" data-for="fullName"></div>
+          </div>
+
+          <div class="field">
+            <label>البريد الإلكتروني</label>
+            <input name="email" type="email">
+            <div class="inline-error" data-for="email"></div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label>رقم الجوال</label>
+            <input name="phone" type="tel">
+            <div class="inline-error" data-for="phone"></div>
+          </div>
+
+          <div class="field">
+            <label>نوع الطلب</label>
+            <select name="requestType">
+              <option value="">اختر...</option>
+              <option value="استعارة كتاب">استعارة كتاب</option>
+              <option value="حجز كتاب">حجز كتاب</option>
+              <option value="اقتراح كتاب">اقتراح كتاب</option>
+              <option value="استفسار">استفسار</option>
+            </select>
+            <div class="inline-error"></div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label>عنوان الكتاب</label>
+            <input name="bookTitle" type="text">
+            <div class="inline-error"></div>
+          </div>
+
+          <div class="field">
+            <label>المؤلف (اختياري)</label>
+            <input name="author" type="text">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>تفاصيل</label>
+          <textarea name="details"></textarea>
+          <div class="inline-error"></div>
+        </div>
+
+        <div class="field">
+          <label>
+            <input type="checkbox" name="agree" value="true">
+            أوافق على إرسال البيانات
+          </label>
+        </div>
+
+        <div class="alert error" id="formError"></div>
+        <div class="alert success" id="formSuccess"></div>
+
+        <button class="btn btn-primary" type="submit">
+          إرسال الطلب
+        </button>
+
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>© مكتبتي الإلكترونية</div>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+
+
+</body>
+</html>
+
+
+
+
+

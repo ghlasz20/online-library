@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الرئيسية | مكتبتي الإلكترونية</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+</head>
+<!--000-->
+<body>
+
+<header class="header">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="العودة للرئيسية">
+      <img src="{{ url_for('static', filename='assets/icons/logo.svg') }}" alt="شعار المكتبة">
+      <div>
+        <strong>مكتبتي الإلكترونية</strong>
+        <span>بحث • تصفح • طلب كتاب</span>
+      </div>
+    </a>
+
+    <nav class="nav-links">
+      <a href="{{ url_for('index') }}">الرئيسية</a>
+      <a href="{{ url_for('about') }}">من نحن</a>
+      <a href="{{ url_for('services') }}">الخدمات</a>
+      <a href="{{ url_for('contact') }}">التواصل</a>
+      <a href="{{ url_for('form_page') }}" class="active">النموذج</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="openSearch" title="بحث" aria-label="فتح البحث">🔎</button>
+      <button class="icon-btn hamburger" id="toggleDrawer" title="القائمة" aria-label="فتح القائمة">☰</button>
+    </div>
+  </div>
+
+  <div class="drawer" id="drawer" aria-label="قائمة الجوال">
+    <a href="{{ url_for('index') }}" class="active">الرئيسية</a>
+    <a href="{{ url_for('about') }}" class="">من نحن</a>
+    <a href="{{ url_for('services') }}" class="">الخدمات</a>
+    <a href="{{ url_for('contact') }}" class="">التواصل</a>
+    <a href="{{ url_for('form_page') }}" class="">النموذج</a>
+  </div>
+</header>
+
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="true"></div>
+
+<div class="backdrop" id="searchBackdrop" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+  <div class="modal card">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <h3 id="searchTitle" style="margin:0">بحث داخل المكتبة</h3>
+      <button class="btn btn-ghost" id="closeSearch">إغلاق</button>
+    </div>
+
+    <div class="search-row">
+      <input id="searchInput" type="text" placeholder="اكتب كلمة البحث..." autocomplete="off">
+      <button class="btn btn-primary" id="searchBtn">بحث</button>
+    </div>
+
+    <div class="results" id="searchResults" aria-live="polite"></div>
+    <p class="small" style="margin:12px 0 0">اختصار سريع: اضغط <b>/</b> لفتح البحث، و <b>Esc</b> للإغلاق.</p>
+  </div>
+</div>
+
+<main>
+
+<section class="section hero">
+  <div class="container hero-grid">
+    <div>
+      <h1>مكتبة إلكترونية سهلة وسريعة</h1>
+      <p>تصفح خدمات المكتبة، تواصل مع الإدارة، أو أرسل طلب استعارة/حجز/اقتراح كتاب عبر النموذج التفاعلي مع تحقق كامل من البيانات.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="{{ url_for('services') }}">استعراض الخدمات</a>
+        <a class="btn btn-ghost" href="{{ url_for('form_page') }}">طلب كتاب / استعارة</a>
+
+      </div>
+      <hr class="hr">
+      <p class="small">ملاحظة: يتم تجهيز إرسال الطلب إلى <code>/api/submit</code> بصيغة JSON .</p>
+    </div>
+
+    <div class="card pad">
+      <img src="{{ url_for('static', filename='assets/img/hero.svg') }}" alt="مكتبة إلكترونية">
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-title">
+      <h2>مزايا المكتبة</h2>
+      <p>واجهة واضحة + تجربة متجاوبة</p>
+    </div>
+
+    <div class="grid">
+      <div class="card pad col-4">
+        <div style="display:flex;align-items:center;gap:12px">
+          <img src="{{ url_for('static', filename='assets/icons/search.svg') }}" alt="" style="width:44px;height:44px">
+          <h3 style="margin:0">بحث سريع</h3>
+        </div>
+        <p style="margin:10px 0 0;color:var(--muted)">زر بحث وقائمة نتائج مباشرة لتسهيل الوصول للصفحات الأساسية.</p>
+      </div>
+
+      <div class="card pad col-4">
+        <div style="display:flex;align-items:center;gap:12px">
+          <img src="{{ url_for('static', filename='assets/icons/book.svg') }}" alt="" style="width:44px;height:44px">
+          <h3 style="margin:0">نموذج طلب كتاب</h3>
+        </div>
+        <p style="margin:10px 0 0;color:var(--muted)">تحقق من البريد والجوال والحقول الفارغة قبل الإرسال.</p>
+      </div>
+
+      <div class="card pad col-4">
+        <div style="display:flex;align-items:center;gap:12px">
+          <img src="{{ url_for('static', filename='assets/icons/support.svg') }}" alt="" style="width:44px;height:44px">
+          <h3 style="margin:0">تواصل منظم</h3>
+        </div>
+        <p style="margin:10px 0 0;color:var(--muted)">صفحة تواصل واضحة تضم معلومات الاتصال ونموذج رسالة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>© <span id="year"></span> مكتبتي الإلكترونية</div>
+    <div class="small">واجهة أمامية: HTML • CSS • JavaScript</div>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+
+</body>
+</html>
